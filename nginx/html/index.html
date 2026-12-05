@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Agents Portal</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+            color: #fff;
+        }
+        .container { max-width: 1000px; margin: 0 auto; }
+        h1 { text-align: center; margin-bottom: 10px; font-size: 2.5em; }
+        .subtitle { text-align: center; margin-bottom: 40px; opacity: 0.9; }
+        .users { display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 30px; }
+        .user-card {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        .user-card h2 { margin-bottom: 20px; font-size: 1.8em; }
+        .agent {
+            background: rgba(255,255,255,0.15);
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            transition: transform 0.2s;
+        }
+        .agent:hover { transform: translateY(-3px); background: rgba(255,255,255,0.25); }
+        .agent h3 { margin-bottom: 10px; }
+        .agent a {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 10px 20px;
+            background: #fff;
+            color: #667eea;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+        .agent a:hover { background: #f0f0f0; transform: scale(1.05); }
+        .status {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.85em;
+            background: #4ade80;
+            color: #000;
+        }
+        .footer { text-align: center; margin-top: 40px; opacity: 0.7; font-size: 0.9em; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🤖 AI Agents Portal</h1>
+        <p class="subtitle">Выберите пользователя и агента для подключения</p>
+
+        <div class="users">
+            <div class="user-card">
+                <h2>👤 Пользователь 1</h2>
+                <div class="agent">
+                    <h3>⚡ OpenCode <span class="status">online</span></h3>
+                    <p>Агент для работы с кодом, рефакторинга и генерации решений</p>
+                    <a href="/dkve/opencode/">Открыть →</a>
+                </div>
+                <div class="agent">
+                    <h3>🔮 ZeroClaw <span class="status">online</span></h3>
+                    <p>Агент для анализа данных и исследований</p>
+                    <a href="/dkve/zeroclaw/">Открыть →</a>
+                </div>
+            </div>
+
+            <div class="user-card">
+                <h2>👤 Пользователь 2</h2>
+                <div class="agent">
+                    <h3>⚡ OpenCode <span class="status">online</span></h3>
+                    <p>Агент для работы с кодом, рефакторинга и генерации решений</p>
+                    <a href="/maria/opencode/">Открыть →</a>
+                </div>
+                <div class="agent">
+                    <h3>🔮 ZeroClaw <span class="status">online</span></h3>
+                    <p>Агент для анализа данных и исследований</p>
+                    <a href="/maria/zeroclaw/">Открыть →</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>NGINX Reverse Proxy • Формат URL: <code>/&lt;user&gt;/&lt;agent&gt;/</code></p>
+            <p>Health: <a href="/health" style="color:#fff">/health</a> | Status: <a href="/nginx-status" style="color:#fff">/nginx-status</a></p>
+        </div>
+    </div>
+</body>
+</html>
