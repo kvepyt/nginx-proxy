@@ -1,0 +1,33 @@
+services:
+  nginx-proxy:
+    image: nginx:stable-alpine
+    container_name: nginx-proxy
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      # Заменяет весь каталог виртуальных хостов, исключая старые открытые маршруты.
+      - ./conf.d:/etc/nginx/conf.d:ro
+      - ../nginx/ssl:/etc/nginx/ssl:ro
+    networks: [auth, dkve, maria]
+    depends_on: [portal]
+  portal:
+    build: .
+    restart: unless-stopped
+    env_file: portal.env
+    volumes:
+      - ./accounts.json:/run/accounts.json:ro
+    networks: [auth]
+    read_only: true
+    tmpfs: [/tmp]
+    security_opt: [no-new-privileges:true]
+networks:
+  auth:
+    internal: true
+  dkve:
+    external: true
+    name: dkve-net
+  maria:
+    external: true
+    name: maria-net
